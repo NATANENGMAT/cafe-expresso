@@ -101,13 +101,13 @@ $('copiar').onclick=function(){
 };
 function entrar(){
  chave=$('chave').value.trim();if(!chave)return;$('msg').textContent='entrando…';
- carregar().then(function(){$('msg').textContent='';try{sessionStorage.setItem('cxk',chave);}catch(e){}clearInterval(timer);timer=setInterval(function(){carregar().catch(function(){});},30000);})
+ carregar().then(function(){$('msg').textContent='';try{localStorage.setItem('cxk',chave);}catch(e){}clearInterval(timer);timer=setInterval(function(){carregar().catch(function(){});},30000);})
  .catch(function(e){$('msg').textContent=/chave/.test(e.message)?'chave incorreta.':'sem conexão.';});
 }
 $('entrar').onclick=entrar;$('chave').addEventListener('keydown',function(e){if(e.key==='Enter')entrar();});
 $('rec').onclick=function(){carregar().catch(function(){$('atu').textContent='falha ao atualizar';});};
-$('sair').onclick=function(){try{sessionStorage.removeItem('cxk');}catch(e){}clearInterval(timer);chave='';$('chave').value='';$('app').classList.add('hide');$('login').classList.remove('hide');};
-try{var s=sessionStorage.getItem('cxk');if(s){$('chave').value=s;entrar();}}catch(e){}
+$('sair').onclick=function(){try{localStorage.removeItem('cxk');}catch(e){}clearInterval(timer);chave='';$('chave').value='';$('app').classList.add('hide');$('login').classList.remove('hide');};
+try{var s=localStorage.getItem('cxk');if(s){$('chave').value=s;entrar();}}catch(e){}
 })();
 </script>
 </body>
