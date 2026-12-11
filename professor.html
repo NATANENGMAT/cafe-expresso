@@ -107,7 +107,7 @@ function entrar(){
 $('entrar').onclick=entrar;$('chave').addEventListener('keydown',function(e){if(e.key==='Enter')entrar();});
 $('rec').onclick=function(){carregar().catch(function(){$('atu').textContent='falha ao atualizar';});};
 $('sair').onclick=function(){try{localStorage.removeItem('cxk');}catch(e){}clearInterval(timer);chave='';$('chave').value='';$('app').classList.add('hide');$('login').classList.remove('hide');};
-try{var s=localStorage.getItem('cxk');if(s){$('chave').value=s;entrar();}}catch(e){}
+try{var s=localStorage.getItem('cxk')||localStorage.getItem('qpk');if(s){$('chave').value=s;entrar();}}catch(e){}
 })();
 </script>
 </body>
